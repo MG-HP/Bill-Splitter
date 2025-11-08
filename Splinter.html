@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Art Bill Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">SPLINTER</h1>
+            <p class="app-tagline">Split bills like a ninja rat!</p>
+            <img src="Splinter_1.png" alt="Splinter Logo" class="app-logo">
+            <div class="halftone-pattern"></div>
+        </header>
+
+        <!-- Initial Start Screen -->
+        <div id="start-screen" class="start-screen">
+            <button id="start-event-btn" class="start-event-button">
+                <span class="button-text">Night out!</span>
+            </button>
+        </div>
+
+        <!-- Main App Content (Hidden Initially) -->
+        <div id="main-content" class="main-content hidden">
+            <!-- Event Setup Form -->
+            <div id="event-setup" class="event-setup">
+                <h2>Create Your Event</h2>
+                <form id="event-form" class="event-form">
+                    <div class="form-group">
+                        <label for="event-name">Event Name:</label>
+                        <input type="text" id="event-name" required placeholder="e.g., John's Birthday, Vegas Trip, Pizza Night">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="creator-name">Your Name:</label>
+                        <input type="text" id="creator-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Event Date:</label>
+                        <div class="date-selector">
+                            <select id="year" required>
+                                <option value="">Year</option>
+                            </select>
+                            <select id="month" required>
+                                <option value="">Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <select id="day" required>
+                                <option value="">Day</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currency">Currency:</label>
+                        <select id="currency" required>
+                            <option value="">Select Currency</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="CAD">CAD (C$)</option>
+                            <option value="AUD">AUD (A$)</option>
+                            <option value="SEK">SEK (kr)</option>
+                            <option value="NOK">NOK (kr)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="create-event-btn">CREATE EVENT</button>
+                </form>
+            </div>
+
+            <!-- Main Event Interface -->
+            <div id="event-interface" class="event-interface hidden">
+                <div class="event-header">
+                    <h2 id="event-title">Event Details</h2>
+                    <div class="event-info">
+                        <span id="event-date-display"></span> | 
+                        <span id="event-currency-display"></span>
+                    </div>
+                </div>
+
+                <div class="main-layout">
+                    <!-- Left Side - Participants -->
+                    <div class="participants-section">
+                        <h3 class="section-title">Crew</h3>
+                        <div id="participants-list" class="participants-list">
+                            <!-- Participants will be added here -->
+                        </div>
+                        <button id="add-participant-btn" class="add-participant-btn">+</button>
+                        
+                        <div class="invite-section">
+                            <h4>Invite via Email</h4>
+                            <input type="email" id="invite-email" placeholder="Enter email address">
+                            <button id="send-invite-btn" class="invite-btn">SEND INVITE</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Costs -->
+                    <div class="costs-section">
+                        <div id="costs-list" class="costs-list hidden">
+                            <h3 class="section-title">Costs</h3>
+                            <div class="costs-header">
+                                <span>Who Paid</span>
+                                <span>Amount</span>
+                                <span>Description</span>
+                            </div>
+                            <div id="costs-items" class="costs-items">
+                                <!-- Cost items will be added here -->
+                            </div>
+                            <div class="total-section">
+                                <strong>Total: <span id="total-amount">0</span> <span id="total-currency"></span></strong>
+                            </div>
+                        </div>
+                        
+                        <button id="add-cost-btn" class="add-cost-btn">
+                            <div class="money-wings-icon">💸</div>
+                            <span>ADD COST</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="checkout-btn" class="checkout-btn hidden">Check, please!</button>
+                    <button id="save-btn" class="save-btn hidden">This is something to tell your grandchildren about!</button>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" class="results-section hidden">
+                    <h3>Settlement</h3>
+                    <div id="settlement-results"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="add-participant-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Add Participant</h3>
+                <input type="text" id="new-participant-name" placeholder="Enter name">
+                <div class="modal-buttons">
+                    <button id="confirm-add-participant" class="confirm-btn">ADD</button>
+                    <button id="cancel-add-participant" class="cancel-btn">CANCEL</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="add-cost-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Add Cost Item</h3>
+                <div class="form-group">
+                    <label for="cost-participant">Who paid:</label>
+                    <select id="cost-participant" required>
+                        <option value="">Select participant</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cost-amount">Amount:</label>
+                    <input type="number" id="cost-amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="cost-description">Description (optional):</label>
+                    <input type="text" id="cost-description" placeholder="e.g., one round of beers, cab, burgers">
+                </div>
+                <div class="modal-buttons">
+                    <button id="confirm-add-cost" class="confirm-btn">ADD COST</button>
+                    <button id="cancel-add-cost" class="cancel-btn">CANCEL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
